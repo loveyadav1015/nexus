@@ -48,30 +48,30 @@ const UserPickerModal = ({ isOpen, onClose }) => {
 
   return (
     <div
-      className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in duration-150"
+      className="fixed inset-0 bg-black/55 backdrop-blur-sm z-50 flex items-center justify-center p-4"
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Direct message picker"
-        className="bg-surface border border-border-strong rounded-xl w-full max-w-sm shadow-xl max-h-[460px] overflow-hidden flex flex-col"
+        className="bg-surface border border-border-strong rounded-xl w-full max-w-sm shadow-2xl max-h-[460px] overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-2.5 px-4 py-3 border-b border-border-subtle bg-sidebar/50">
-          <Search size={15} className="text-ink-faint flex-shrink-0" />
+        <div className="flex items-center gap-2.5 px-4 py-3 border-b border-border-subtle bg-sidebar/60">
+          <Search size={15} className="text-ink-muted flex-shrink-0" />
           <input
             type="text"
             placeholder="Search team members..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             autoFocus
-            className="flex-1 bg-transparent text-ink-primary text-xs outline-none placeholder:text-ink-faint"
+            className="flex-1 bg-transparent text-ink-primary text-sm outline-none placeholder:text-ink-faint"
           />
           <button
             type="button"
             onClick={onClose}
-            className="text-ink-faint hover:text-ink-primary p-1 rounded-md hover:bg-surface-hover transition-colors"
+            className="text-ink-muted hover:text-ink-primary p-1 rounded-md hover:bg-surface-hover transition-colors"
             aria-label="Close user picker"
           >
             <X size={15} />
@@ -93,7 +93,7 @@ const UserPickerModal = ({ isOpen, onClose }) => {
               >
                 <UserAvatar user={u} size="md" showStatus />
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-semibold text-ink-primary truncate">
+                  <p className="text-sm font-semibold text-ink-primary truncate">
                     {u.display_name || u.username}
                   </p>
                   <p className="text-[11px] text-ink-faint font-mono truncate">

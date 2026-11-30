@@ -65,11 +65,11 @@ const CreateChannelModal = ({ isOpen, onClose }) => {
           />
         </div>
 
-        <div className="pt-2 flex justify-end gap-2 border-t border-border-subtle">
+        <div className="pt-3 flex justify-end gap-2 border-t border-border-subtle">
           <button
             type="button"
             onClick={onClose}
-            className="px-3.5 py-1.5 rounded-lg border border-border-strong text-ink-secondary hover:text-ink-primary hover:bg-surface-hover text-xs font-medium transition-colors"
+            className="px-3.5 py-1.5 rounded-md border border-border-strong text-ink-secondary hover:text-ink-primary hover:bg-surface-hover text-xs font-medium transition-colors"
           >
             Cancel
           </button>
@@ -77,7 +77,7 @@ const CreateChannelModal = ({ isOpen, onClose }) => {
             type="button"
             onClick={handleCreate}
             disabled={!name.trim() || loading}
-            className="px-4 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-semibold disabled:opacity-40 transition-colors shadow-xs"
+            className="px-4 py-1.5 rounded-md bg-accent hover:bg-accent-hover text-white text-xs font-semibold disabled:opacity-40 transition-colors"
           >
             {loading ? 'Creating...' : 'Create channel'}
           </button>

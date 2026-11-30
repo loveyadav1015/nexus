@@ -44,13 +44,13 @@ const ChannelList = () => {
   return (
     <div>
       <div className="flex items-center justify-between px-2 mb-1.5">
-        <span className="text-xs font-semibold text-ink-secondary">
+        <span className="text-xs font-semibold text-ink-muted">
           Channels
         </span>
         <button
           type="button"
           onClick={() => setShowModal(true)}
-          className="text-ink-faint hover:text-ink-primary p-0.5 rounded hover:bg-surface-hover transition-colors"
+          className="text-ink-faint hover:text-ink-primary p-1 rounded-md hover:bg-surface-hover transition-colors"
           aria-label="Create channel"
           title="Create channel"
         >
@@ -67,20 +67,23 @@ const ChannelList = () => {
               key={channel.id}
               type="button"
               onClick={() => handleSelectChannel(channel.id)}
-              className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-left transition-colors ${
+              className={`relative w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-[13px] font-medium text-left transition-colors ${
                 isActive
-                  ? 'bg-surface text-accent font-semibold shadow-xs border border-border-strong'
+                  ? 'bg-accent-faint text-accent font-semibold border border-accent-border'
                   : unread > 0
-                  ? 'text-ink-primary font-semibold hover:bg-surface-hover'
-                  : 'text-ink-secondary hover:text-ink-primary hover:bg-surface-hover'
+                  ? 'text-ink-primary font-semibold hover:bg-surface-hover border border-transparent'
+                  : 'text-ink-muted hover:text-ink-primary hover:bg-surface-hover border border-transparent'
               }`}
             >
+              {isActive && (
+                <span className="absolute left-0 top-1.5 bottom-1.5 w-0.5 rounded-full bg-accent" aria-hidden="true" />
+              )}
               <Hash size={13} className={isActive ? 'text-accent' : 'text-ink-faint'} />
               <span className="flex-1 truncate">{channel.name}</span>
               {unread > 0 && !isActive && (
                 <span
                   aria-label={`${unread} unread messages`}
-                  className="bg-badge-bg border border-badge-border text-badge-text text-[10px] font-mono font-bold rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1"
+                  className="bg-badge-bg border border-badge-border text-badge-text text-[10px] font-mono tabular-nums font-semibold rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1"
                 >
                   {unread}
                 </span>

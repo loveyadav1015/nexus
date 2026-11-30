@@ -40,13 +40,13 @@ const DMList = () => {
   return (
     <div>
       <div className="flex items-center justify-between px-2 mb-1.5">
-        <span className="text-xs font-semibold text-ink-secondary">
-          Direct Messages
+        <span className="text-xs font-semibold text-ink-muted">
+          Direct messages
         </span>
         <button
           type="button"
           onClick={() => setShowUserPicker(true)}
-          className="text-ink-faint hover:text-ink-primary p-0.5 rounded hover:bg-surface-hover transition-colors"
+          className="text-ink-faint hover:text-ink-primary p-1 rounded-md hover:bg-surface-hover transition-colors"
           aria-label="Start new direct message"
           title="New direct message"
         >
@@ -65,12 +65,15 @@ const DMList = () => {
               key={u.id}
               type="button"
               onClick={() => handleSelectDM(u)}
-              className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-left transition-colors ${
+              className={`relative w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-[13px] font-medium text-left transition-colors ${
                 isActive
-                  ? 'bg-surface text-accent font-semibold shadow-xs border border-border-strong'
-                  : 'text-ink-secondary hover:text-ink-primary hover:bg-surface-hover'
+                  ? 'bg-accent-faint text-accent font-semibold border border-accent-border'
+                  : 'text-ink-muted hover:text-ink-primary hover:bg-surface-hover border border-transparent'
               }`}
             >
+              {isActive && (
+                <span className="absolute left-0 top-1.5 bottom-1.5 w-0.5 rounded-full bg-accent" aria-hidden="true" />
+              )}
               <span
                 aria-label={`Status: ${config.text}`}
                 title={`Status: ${config.text}`}
