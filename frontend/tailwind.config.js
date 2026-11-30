@@ -13,6 +13,7 @@ export default {
         'border-strong': 'var(--border-strong)',
         'ink-primary': 'var(--text-primary)',
         'ink-secondary': 'var(--text-secondary)',
+        'ink-muted': 'var(--text-muted)',
         'ink-faint': 'var(--text-faint)',
         accent: 'var(--accent)',
         'accent-hover': 'var(--accent-hover)',
@@ -24,21 +25,27 @@ export default {
         'badge-bg': 'var(--badge-bg)',
         'badge-text': 'var(--badge-text)',
         'badge-border': 'var(--badge-border)',
-        danger: 'var(--error)'
+        danger: 'var(--error)',
       },
       fontFamily: {
-        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-        mono: ['JetBrains Mono', 'SF Mono', 'Fira Code', 'monospace']
+        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'SF Mono', 'Fira Code', 'monospace'],
+      },
+      borderRadius: {
+        sm: '4px',
+        md: '6px',
+        lg: '10px',
+        xl: '14px',
       },
       width: {
-        sidebar: '264px',
-        panel: '340px',
-        'dm-details': '290px'
+        sidebar: '256px',
+        panel: '336px',
+        'dm-details': '296px',
       },
       height: {
-        header: '48px'
-      }
-    }
+        header: '52px',
+      },
+    },
   },
-  plugins: []
+  plugins: [],
 };

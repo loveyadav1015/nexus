@@ -1,76 +1,72 @@
 # Nexus — STYLE.md
-# Complete Design System + Frontend Agent Prompt
+# Graphite & Signal Design System
 
 ---
 
 ## 1. DESIGN OVERVIEW
 
-Nexus uses a **layered dark theme** — not a single flat dark color,
-but 4 distinct dark surfaces that create visual depth and hierarchy
-without any light backgrounds anywhere. The aesthetic is professional,
-dense, and focused — every pixel serves communication.
+Nexus uses the **Graphite & Signal** design system: neutral charcoal-ink surfaces in dark mode and architectural paper/stone surfaces in light mode, paired with a crisp Signal Teal accent (`#14b8a6` dark / `#0f766e` light). The aesthetic is calm, high-legibility, and low-fatigue for long-session team communication.
 
-**Personality:** Productive. Calm. Dense but not cramped.
-**Audience:** Teams who want Slack without the subscription.
-**Signature element:** The 3-column layout (sidebar + chat + thread/details)
-where all three panels are simultaneously visible and equal citizens.
+**Personality:** Precision-editorial. Calm. High-contrast without harshness.
+**Audience:** Technical and product teams who want fast, focused real-time collaboration.
+**Signature element:** The 3-column architectural split (256px sidebar rail + flex-1 chat stream + 336px contextual thread/details panel) separated by 1px hairline borders, plus a split-pane editorial auth experience.
 
 ---
 
 ## 2. COLOR SYSTEM
 
-### Background Layers (darkest → lightest)
+All colors are defined as CSS custom properties in `frontend/src/index.css` (`:root` for light mode, `.dark` for dark mode) and mapped to semantic Tailwind utilities in `frontend/tailwind.config.js`. Components must use semantic tokens rather than hard-coded hex values.
+
+### Dark Mode (`.dark`, default)
 ```
---color-bg-base:       #1a1d21   Outermost page background
---color-bg-sidebar:    #19171d   Sidebar background (slightly purple-tinted dark)
---color-bg-main:       #1d1c1d   Main chat area background
---color-bg-surface:    #222529   Cards, modals, input containers, message hover
---color-bg-input:      #2c2d30   Text inputs, textareas
---color-bg-hover:      #27292d   Hover state on sidebar items, buttons
---color-bg-active:     #1164a3   Active/selected channel (exact Slack blue)
---color-bg-overlay:    rgba(0,0,0,0.60)  Modal backdrop
+--bg-canvas:        #141416   Main chat stream & page background
+--bg-sidebar:       #0e0e10   Recessed sidebar rail
+--bg-surface:       #1c1c1f   Cards, modals, popovers, message hover dock
+--bg-surface-hover: #242428   Hover state on list items & buttons
+--bg-input:         #18181b   Text inputs & message composer
+--border-subtle:    #27272c   Panel & header hairline dividers
+--border-strong:    #38383f   Input borders, modal borders, active outlines
+--text-primary:     #f4f4f5   Headings, usernames, primary message body
+--text-secondary:   #d4d4d8   Secondary labels, channel names
+--text-muted:       #a1a1aa   Subtitles, descriptions, helper text
+--text-faint:       #71717a   Timestamps, disabled states, placeholders
+--accent:           #14b8a6   Signal Teal — primary CTAs, active indicators, links
+--accent-hover:     #2dd4bf   Hover state for primary accent
+--accent-faint:     rgba(20,184,166,0.12)   Active nav tint, own-reaction bg
+--accent-border:    rgba(20,184,166,0.35)   Active borders, own-reaction border
+--status-online:    #22c55e
+--status-away:      #eab308
+--status-offline:   #71717a
+--badge-bg:         rgba(20,184,166,0.16)
+--badge-text:       #2dd4bf
+--badge-border:     rgba(20,184,166,0.35)
+--error:            #ef4444
 ```
 
-### Text Colors
+### Light Mode (`:root`)
 ```
---color-text-primary:  #d1d2d3   Default body text, message content
---color-text-white:    #ffffff   Headings, usernames, active items
---color-text-secondary:#c9cacb   Secondary labels, channel names
---color-text-muted:    #9b9da0   Timestamps, subtitles, placeholders
---color-text-faint:    #6b7280   Disabled states, very muted info
---color-text-accent:   #4a9eed   Links, active icons, keyword highlights
---color-text-error:    #e8502a   Error messages (red-orange, not pure red)
-```
-
-### Accent & Interactive
-```
---color-accent:        #4a9eed   Primary accent (buttons, links, active)
---color-accent-hover:  #6ab0f5   Hover state of accent
---color-accent-bg:     #1164a3   Active channel background (Slack blue)
---color-accent-muted:  rgba(74,158,237,0.20)  Keyword highlight bg in search
---color-button-primary:#4a55c8   CTA buttons (indigo-blue, slightly purple)
---color-button-hover:  #5561d4   CTA button hover
-```
-
-### Status Colors
-```
---color-online:        #2bac76   Green dot — user is online
---color-away:          #e8a723   Yellow dot — user is away
---color-offline:       #6b7280   Gray dot — user is offline
-```
-
-### Borders & Dividers
-```
---color-border:        #383a40   Standard border (inputs, panels, dividers)
---color-border-light:  #2c2d30   Subtle dividers inside surfaces
-```
-
-### Reaction Pills
-```
---color-reaction-bg:       #27292d   Reaction pill background
---color-reaction-border:   #383a40   Reaction pill border
---color-reaction-own-border: #4a9eed  Border when current user reacted
---color-reaction-hover:    #2c2d30   Reaction pill hover
+--bg-canvas:        #fafafa
+--bg-sidebar:       #f2f2f4
+--bg-surface:       #ffffff
+--bg-surface-hover: #eaecef
+--bg-input:         #ffffff
+--border-subtle:    #e4e4e7
+--border-strong:    #d4d4d8
+--text-primary:     #18181b
+--text-secondary:   #3f3f46
+--text-muted:       #52525b
+--text-faint:       #71717a
+--accent:           #0f766e
+--accent-hover:     #0d9488
+--accent-faint:     #f0fdfa
+--accent-border:    #99f6e4
+--status-online:    #16a34a
+--status-away:      #ca8a04
+--status-offline:   #71717a
+--badge-bg:         #ccfbf1
+--badge-text:       #0f766e
+--badge-border:     #5eead4
+--error:            #dc2626
 ```
 
 ---
@@ -79,588 +75,83 @@ where all three panels are simultaneously visible and equal citizens.
 
 ### Font Family
 ```
-Primary:  'Lato', 'Helvetica Neue', Arial, sans-serif
-Mono:     'SF Mono', 'Fira Code', monospace  (for code blocks)
+Primary (sans): 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
+Mono (mono):    'JetBrains Mono', 'SF Mono', 'Fira Code', monospace
 ```
 
-### Type Scale
+### Type Scale & Usage
 ```
-text-[11px]   Timestamps, section headers (uppercase), badges
-text-xs       12px — Muted labels, reaction counts, helper text
-text-sm       14px — Message content, sidebar items, input text
-text-base     16px — Channel name in header, modal titles
-text-lg       18px — Page headings, DM username in details panel
-text-xl       20px — Auth page titles
-text-2xl      24px — Logo/workspace name on auth pages
+text-[11px]   Timestamps (font-mono tabular-nums), @handles, unread counters
+text-xs       12px — Section headers (sentence case), descriptions, reaction counts, helper text
+text-sm       14px — Message body (leading-relaxed), sidebar items, input text
+text-base     16px — Modal titles, panel headers
+text-lg       18px — DM details username, auth subheadings
+text-xl/2xl   20–24px — Auth headlines & workspace branding
 ```
 
-### Font Weights
+### Font Weights & Treatments
 ```
 font-normal    400 — Message content, body text
-font-medium    500 — Sidebar items, labels
-font-semibold  600 — Usernames in messages, channel header, modal titles
-font-bold      700 — Workspace name, CTA buttons, logo
+font-medium    500 — Sidebar items, labels, form controls
+font-semibold  600 — Usernames, channel header, modal titles, primary buttons
+font-bold      700 — Auth display titles
 ```
+- Use **sentence case** for sidebar section headers (`Channels`, `Direct messages`) rather than tracked-out all-caps labels.
+- Use `font-mono tabular-nums` for timestamps and unread counts so columns align cleanly.
 
-### Letter Spacing
+---
+
+## 4. SPACING, RADII & LAYOUT
+
 ```
-Section headers (CHANNELS, DIRECT MESSAGES):
-  text-[11px] font-semibold uppercase tracking-wider text-gray-400
+Sidebar width:          256px (w-sidebar)
+Thread panel width:     336px (w-panel)
+DM details panel width: 296px (w-dm-details)
+Header height:          52px (h-header)
+Border radii:           sm (4px) badges/tags · md (6px) buttons/nav items · lg (10px) inputs/composer · xl (14px) modals
 ```
 
 ---
 
-## 4. SPACING SYSTEM
+## 5. TAILWIND CONFIG (`frontend/tailwind.config.js`)
 
-```
-Sidebar width:          260px (fixed)
-Thread panel width:     320px (fixed when open)
-DM details panel width: 288px (fixed when open)
-Chat header height:     56px (h-14)
-Message input area:     auto-grows, min 44px
-Sidebar item padding:   py-1 px-3 mx-2
-Modal width:            384px (w-96)
-Modal padding:          24px (p-6)
-Message padding:        px-4 py-1 (tighter than you think)
-Avatar gap to content:  12px (gap-3)
-Section header margin:  mt-4 mb-1 px-3
-```
-
----
-
-## 5. COMPONENT SPECS — EXTRACTED FROM SCREENSHOTS
-
-### 5.1 LOGIN PAGE (Image 1)
-```
-Layout:
-- Full screen bg: #1a1d21 (--color-bg-base)
-- Centered card: bg-[#222529] rounded-xl p-8 w-[400px] shadow-2xl
-- No border on card (shadow only)
-
-Logo area:
-- Circular icon: bg-[#4a55c8] rounded-full w-10 h-10
-  containing white "S" or speech bubble icon
-- "Nexus" text-2xl font-bold text-white inline next to icon
-- gap-3 between icon and text
-
-Fields:
-- Label: text-sm font-medium text-gray-300 mb-1
-- Input: w-full bg-[#2c2d30] border border-[#383a40] rounded-lg
-  px-4 py-2.5 text-sm text-white placeholder-gray-500
-  focus:outline-none focus:border-[#4a9eed] focus:ring-1
-  focus:ring-[#4a9eed] transition-colors
-- Password field: relative div, input with pr-10,
-  Eye/EyeOff icon absolute right-3 top-1/2 -translate-y-1/2
-  text-gray-400 hover:text-gray-200 cursor-pointer
-
-Error message:
-- text-[#e8502a] text-sm mt-1 (shown below password field)
-- Text: "Incorrect email or password."
-
-CTA Button:
-- w-full bg-[#4a55c8] hover:bg-[#5561d4] text-white
-  font-semibold py-2.5 rounded-lg transition-colors
-- Text: "Log In"
-
-Footer link:
-- text-gray-400 text-sm text-center mt-4
-- "Don't have an account?" + "Register" bold text-white
-  cursor-pointer hover:underline
-```
-
-### 5.2 REGISTER PAGE (Image 3)
-```
-Layout:
-- Top navbar: bg-[#1a1d21] border-b border-[#383a40] h-12
-  containing "Nexus" logo left-aligned px-6
-- Content: full remaining height, flex center
-
-Card:
-- bg-[#222529] rounded-xl p-8 w-[400px]
-- Title: "Create Your Account" text-xl font-semibold text-white mb-6
-
-Input fields WITH icons:
-- Wrapper: relative div w-full
-- Icon: absolute left-3 top-1/2 -translate-y-1/2
-  text-gray-400 w-4 h-4
-- Input: pl-10 pr-4 (left padding accommodates icon)
-- Username field: User icon (lucide)
-- Email field: Mail icon (lucide)
-- Password field: Lock icon (lucide) left + Eye/EyeOff right
-
-CTA Button:
-- Text: "Create Account"
-- Same style as Login button
-
-Footer:
-- Full page footer: "© 2023 Nexus. All rights reserved.
-  Privacy Policy | Terms of Service."
-- text-xs text-gray-500 text-center fixed bottom-4
-```
-
-### 5.3 SIDEBAR (Images 2, 4, 5)
-```
-Container:
-- w-[260px] h-screen bg-[#19171d] flex flex-col
-- No right border — relies on color contrast
-
-Workspace header:
-- h-14 flex items-center px-4 border-b border-[#383a40]
-- Logo icon (small, 24px) + workspace name font-bold text-white
-- Notification bell icon right side text-gray-400
-
-Section headers:
-- text-[11px] font-semibold uppercase tracking-wider
-  text-gray-400 px-3 mt-4 mb-1 flex items-center justify-between
-- Plus icon (+) right side: text-gray-400 hover:text-white
-  cursor-pointer w-4 h-4
-
-Channel items:
-- flex items-center gap-2 px-3 py-1 mx-2 rounded text-sm
-  cursor-pointer transition-colors
-- Prefix: "# " text-gray-400 (the hash symbol)
-- Inactive: text-gray-300 hover:bg-[#27292d]
-- Active: bg-[#1164a3] text-white rounded
-- Unread badge: ml-auto bg-white text-[#19171d] text-[10px]
-  font-bold rounded-full min-w-[18px] h-[18px]
-  flex items-center justify-center px-1
-
-DM items:
-- flex items-center gap-2 px-3 py-1 mx-2 rounded text-sm
-  cursor-pointer hover:bg-[#27292d]
-- Status dot: w-2 h-2 rounded-full flex-shrink-0
-  online=#2bac76 away=#e8a723 offline=#6b7280
-- Username: text-gray-300 text-sm
-- Active DM: bg-[#1164a3] text-white
-
-User bar (bottom):
-- border-t border-[#383a40] p-3 mt-auto
-- flex items-center gap-2
-- Avatar (32px, rounded-full)
-- display_name text-sm font-medium text-white
-- username text-xs text-gray-400
-- Settings/more icon ml-auto text-gray-400 hover:text-white
-```
-
-### 5.4 CHAT HEADER (Images 2, 4)
-```
-Container:
-- h-14 border-b border-[#383a40] flex items-center
-  px-4 gap-3 bg-[#1d1c1d]
-
-Left:
-- "# " text-gray-400 + channel.name font-semibold text-white text-base
-- Vertical divider: w-px h-5 bg-[#383a40] mx-2
-- Description: text-sm text-gray-400 truncate max-w-xs
-
-Right icons (gap-1):
-- Each: p-1.5 rounded text-gray-400 hover:text-white
-  hover:bg-[#27292d] cursor-pointer transition-colors
-- Phone, Info, Settings, Search, Mention icons (lucide)
-```
-
-### 5.5 MESSAGE LIST & ITEMS (Image 4)
-```
-Message list container:
-- flex-1 overflow-y-auto px-4 py-2
-- Scroll behavior: scroll-smooth
-
-Date divider:
-- flex items-center gap-3 my-3
-- Left/right lines: flex-1 h-px bg-[#383a40]
-- Center text: text-[11px] text-gray-500 font-medium px-2
-  e.g. "Today", "Yesterday", "Mon Jan 1"
-
-Message item (.message-hover group):
-- flex gap-3 px-4 py-1 hover:bg-[#27292d]/40 rounded
-  relative group transition-colors
-- Avatar: w-9 h-9 rounded-full flex-shrink-0
-
-Message content:
-- Header row: flex items-baseline gap-2
-  - Username: font-semibold text-white text-sm
-  - Timestamp: text-[11px] text-gray-500 ml-1
-  - "(edited)": text-[11px] text-gray-500 italic ml-1
-- Content: text-sm text-[#d1d2d3] mt-0.5 leading-relaxed
-- Deleted: text-sm text-gray-500 italic
-  "This message was deleted"
-
-Hover action toolbar:
-- absolute top-0 right-4 -translate-y-1/2
-- opacity-0 group-hover:opacity-100 transition-opacity
-- bg-[#222529] border border-[#383a40] rounded-lg
-  shadow-lg p-1 flex items-center gap-0.5
-- Each action button: p-1.5 rounded text-gray-400
-  hover:text-white hover:bg-[#27292d] cursor-pointer
-  transition-colors
-- Icons: SmilePlus, MessageSquare, Pencil, Trash2 (lucide)
-  w-4 h-4
-
-Reaction pills:
-- flex flex-wrap gap-1 mt-1
-- Each pill: flex items-center gap-1 bg-[#27292d]
-  border border-[#383a40] rounded-full px-2 py-0.5
-  text-sm cursor-pointer hover:bg-[#2c2d30] transition-colors
-- Own reaction: border-[#4a9eed] bg-[#4a9eed]/10
-- Content: emoji + " " + count text-xs text-gray-300
-```
-
-### 5.6 MESSAGE INPUT (Images 2, 4, 5)
-```
-Container:
-- px-4 pb-4 pt-0
-
-Input box:
-- border border-[#383a40] rounded-lg bg-[#2c2d30]
-  overflow-hidden
-
-Textarea:
-- w-full bg-transparent px-4 pt-3 pb-2 text-sm
-  text-[#d1d2d3] placeholder-gray-500 resize-none
-  outline-none min-h-[44px] max-h-[200px]
-- Placeholder: "Message #channel-name"
-
-Bottom toolbar (inside input box):
-- border-t border-[#383a40]/50 px-2 py-1.5
-  flex items-center justify-between
-- Left: Smile icon button (emoji picker trigger)
-  text-gray-400 hover:text-gray-200 p-1 rounded
-  hover:bg-[#383a40]
-- Right: Send button bg-[#4a55c8] hover:bg-[#5561d4]
-  text-white rounded p-1.5 disabled:opacity-40
-  disabled:cursor-not-allowed
-  Send icon (lucide) w-4 h-4
-```
-
-### 5.7 THREAD PANEL (Image 4)
-```
-Container:
-- w-80 border-l border-[#383a40] bg-[#1d1c1d]
-  flex flex-col h-full flex-shrink-0
-
-Header:
-- h-14 border-b border-[#383a40] px-4
-  flex items-center justify-between
-- "Thread" font-semibold text-white
-- Reply count: text-sm text-gray-400 ml-2
-- X button: text-gray-400 hover:text-white p-1 rounded
-  hover:bg-[#27292d]
-
-Parent message (condensed):
-- px-4 py-3 border-b border-[#383a40]
-- Same layout as MessageItem but no hover toolbar
-
-Divider with reply count:
-- flex items-center gap-2 px-4 py-2
-- Lines: flex-1 h-px bg-[#383a40]
-- "N replies" text-xs text-gray-500
-
-Replies list:
-- flex-1 overflow-y-auto
-- Same MessageItem layout, condensed
-
-Thread input:
-- Same as MessageInput but placeholder "Reply to thread..."
-- No bottom toolbar icons for simplicity
-```
-
-### 5.8 DM DETAILS PANEL (Image 5)
-```
-Container:
-- w-72 border-l border-[#383a40] bg-[#1d1c1d]
-  flex flex-col h-full flex-shrink-0
-
-Header:
-- h-14 border-b border-[#383a40] px-4
-  flex items-center justify-between
-- "Details" font-semibold text-white text-lg
-- X icon button
-
-User card (p-4 flex flex-col items-center gap-2 text-center):
-- Avatar: w-16 h-16 rounded-full (lg size)
-- display_name: text-lg font-semibold text-white
-- Status dot + status text inline
-- bio: text-sm text-gray-400 mt-1
-
-Info section (px-4 py-3 border-t border-[#383a40]):
-- Each row: mb-3
-  - Label: text-xs font-semibold uppercase text-gray-500
-    tracking-wider mb-0.5
-  - Value: text-sm text-gray-200
-
-Shared files section (px-4 py-3 border-t border-[#383a40]):
-- Header: text-xs font-semibold uppercase text-gray-500
-  tracking-wider mb-2
-- Each file item: flex items-center gap-3 py-2
-  hover:bg-[#27292d] rounded px-2 cursor-pointer
-  - Icon: FileText lucide w-8 h-8 text-[#e8502a]
-    bg-[#e8502a]/10 rounded p-1.5
-  - Right: filename text-sm text-gray-200 font-medium
-            "Recent document" text-xs text-gray-500
-```
-
-### 5.9 CREATE CHANNEL MODAL (Image 2)
-```
-Overlay: fixed inset-0 bg-black/60 z-50 flex items-center
-  justify-center
-
-Modal box:
-- bg-[#222529] rounded-xl w-[448px] shadow-2xl
-  border border-[#383a40]
-
-Header:
-- px-6 pt-6 pb-4
-- "Create a channel" text-xl font-bold text-white
-
-Channel name field:
-- Label: "Channel name" text-sm font-medium text-gray-300 mb-1
-- Input wrapper: flex items-center bg-[#2c2d30]
-  border border-[#383a40] rounded-lg overflow-hidden
-  focus-within:border-[#4a9eed]
-- Hash prefix: px-3 text-gray-400 font-medium text-sm
-  border-r border-[#383a40] h-full flex items-center
-  bg-[#2c2d30] select-none
-- Input: flex-1 bg-transparent px-3 py-2.5 text-sm
-  text-white placeholder-gray-500 outline-none
-- Placeholder: "e.g. budget-planning"
-
-Description field:
-- Label: "Description (optional)" text-sm text-gray-300 mb-1
-- Textarea: w-full bg-[#2c2d30] border border-[#383a40]
-  rounded-lg px-3 py-2.5 text-sm text-white
-  placeholder-gray-500 resize-none h-32 outline-none
-  focus:border-[#4a9eed]
-- Placeholder: "What's this channel about?"
-
-Footer buttons (px-6 pb-6 pt-4 border-t border-[#383a40]):
-- flex justify-end gap-3
-- Cancel: bg-transparent border border-[#383a40]
-  text-gray-300 hover:bg-[#27292d] px-4 py-2
-  rounded-lg text-sm font-medium
-- Create: bg-[#4a55c8] hover:bg-[#5561d4] text-white
-  px-4 py-2 rounded-lg text-sm font-semibold
-```
-
-### 5.10 SEARCH OVERLAY (Image 6)
-```
-Container:
-- absolute top-14 right-0 w-[400px] bg-[#222529]
-  border border-[#383a40] rounded-xl shadow-2xl z-40
-  max-h-[480px] overflow-hidden flex flex-col
-
-Search input at top:
-- flex items-center gap-2 px-4 py-3
-  border-b border-[#383a40]
-- Search icon: text-gray-400 w-4 h-4 flex-shrink-0
-- Input: flex-1 bg-transparent text-white text-sm
-  outline-none placeholder-gray-500
-- X button: text-gray-400 hover:text-white
-
-Results list (overflow-y-auto):
-- Each result: px-4 py-3 hover:bg-[#27292d]
-  cursor-pointer border-b border-[#383a40]/50
-  transition-colors
-
-Result item layout:
-- Row 1: flex items-center gap-2 mb-1
-  - Channel badge: "#channel-name" text-xs
-    bg-[#27292d] border border-[#383a40]
-    text-[#4a9eed] rounded px-2 py-0.5 font-medium
-  - Sender: text-xs text-gray-400
-  - Timestamp: text-xs text-gray-500 ml-auto
-- Row 2: text-sm text-gray-200 leading-relaxed
-  Keyword highlighted:
-  <mark> bg-[#4a9eed]/20 text-[#6ab0f5]
-  rounded px-0.5 font-medium (no italic)
-
-Empty state:
-- px-4 py-8 text-center text-sm text-gray-500
-  "No results for "{query}""
-```
-
-### 5.11 USER AVATAR COMPONENT
-```
-Sizes:
-- sm:  w-6  h-6  text-[10px]  (sidebar DM list)
-- md:  w-9  h-9  text-sm      (messages)
-- lg:  w-16 h-16 text-xl      (DM details panel)
-
-With image: <img className="rounded-full object-cover w-full h-full">
-Without image: div with rounded-full bg-[#4a55c8] flex items-center
-  justify-center text-white font-semibold
-  Showing: first letter of display_name toUpperCase()
-
-Status dot overlay (showStatus=true):
-- absolute bottom-0 right-0
-- w-2.5 h-2.5 rounded-full border-2 border-[#19171d]
-- online: bg-[#2bac76]
-- away:   bg-[#e8a723]
-- offline: bg-[#6b7280]
-```
+Semantic tokens are mapped directly in `theme.extend`:
+- `colors`: `canvas`, `sidebar`, `surface`, `surface-hover`, `input`, `border-subtle`, `border-strong`, `ink-primary`, `ink-secondary`, `ink-muted`, `ink-faint`, `accent`, `accent-hover`, `accent-faint`, `accent-border`, `status-online`, `status-away`, `status-offline`, `badge-bg`, `badge-text`, `badge-border`, `danger`
+- `fontFamily`: `sans` (`Plus Jakarta Sans`), `mono` (`JetBrains Mono`)
+- `borderRadius`: `sm`, `md`, `lg`, `xl`
+- `width`: `sidebar`, `panel`, `dm-details`
+- `height`: `header`
 
 ---
 
 ## 6. LAYOUT ARCHITECTURE
 
 ```
-FULL APP LAYOUT (3 columns, full screen, no scroll):
+FULL APP LAYOUT (3 columns, full screen, no page scroll):
 
 ┌─────────────────────────────────────────────────────────────┐
-│ SIDEBAR (260px fixed)  │ CHAT AREA (flex-1) │ PANEL (320px) │
-│                        │                    │ Thread OR      │
-│ [Workspace Header]     │ [Chat Header h-14] │ DM Details     │
-│ [Channel List]         │ [Message List]     │ (conditional)  │
-│ [DM List]              │ [flex-1 scroll]    │                │
-│ [User Bar]             │ [Typing Indicator] │                │
-│                        │ [Message Input]    │                │
+│ SIDEBAR (256px fixed)  │ CHAT AREA (flex-1) │ PANEL (336px) │
+│                        │                    │ Thread OR     │
+│ [Workspace Header]     │ [Chat Header h-13] │ DM Details    │
+│ [Channels]             │ [Message List]     │ (conditional) │
+│ [Direct messages]      │ [flex-1 scroll]    │               │
+│ [User Bar]             │ [Typing Indicator] │               │
+│                        │ [Message Input]    │               │
 └─────────────────────────────────────────────────────────────┘
-
-CSS:
-  #root { height: 100vh; overflow: hidden; }
-  .app-layout { display: flex; height: 100vh; overflow: hidden; }
-  .sidebar { width: 260px; flex-shrink: 0; }
-  .chat-area { flex: 1; display: flex; overflow: hidden; }
-  .panel { width: 320px; flex-shrink: 0; }
 ```
+
+Responsive behavior:
+- Below `md` (768px): Sidebar slides in as an overlay drawer with backdrop; Thread/DM panels take full width or overlay cleanly without horizontal overflow.
+- Auth pages (`Login`, `Register`): Split-pane layout on `lg+` (workspace identity panel left, form right); centered single-column card on smaller screens.
 
 ---
 
-## 7. MICRO-INTERACTIONS & ANIMATIONS
+## 7. MICRO-INTERACTIONS & ACCESSIBILITY
 
-```
-Hover transitions:    transition-colors duration-150
-Button press:         active:scale-95 transition-transform duration-75
-Modal open:           animate-in: opacity 0→1 + scale 0.95→1
-                      duration-150 ease-out
-Toast:                react-hot-toast, position top-right
-Typing indicator:     3 bouncing dots animation
-                      @keyframes bounce with 0.3s stagger
-Unread badge:         no animation (clean)
-Message appear:       no animation (performance)
-Emoji picker:         opacity + translateY transition 150ms
-```
-
----
-
-## 8. TAILWIND CONFIG
-
-```javascript
-// tailwind.config.js
-export default {
-  content: ['./index.html', './src/**/*.{js,jsx}'],
-  theme: {
-    extend: {
-      colors: {
-        // Backgrounds
-        'bg-base':        '#1a1d21',
-        'bg-sidebar':     '#19171d',
-        'bg-main':        '#1d1c1d',
-        'bg-surface':     '#222529',
-        'bg-input':       '#2c2d30',
-        'bg-hover':       '#27292d',
-        'bg-active':      '#1164a3',
-        // Text
-        'text-primary':   '#d1d2d3',
-        'text-muted':     '#9b9da0',
-        'text-faint':     '#6b7280',
-        // Accent
-        accent:           '#4a9eed',
-        'accent-hover':   '#6ab0f5',
-        // Buttons
-        'btn-primary':    '#4a55c8',
-        'btn-hover':      '#5561d4',
-        // Status
-        online:           '#2bac76',
-        away:             '#e8a723',
-        offline:          '#6b7280',
-        // Borders
-        border:           '#383a40',
-        'border-light':   '#2c2d30',
-        // Error
-        error:            '#e8502a',
-      },
-      fontFamily: {
-        sans: ['Lato', 'Helvetica Neue', 'Arial', 'sans-serif'],
-        mono: ['SF Mono', 'Fira Code', 'monospace'],
-      },
-      width: {
-        sidebar: '260px',
-        panel: '320px',
-        'dm-details': '288px',
-      },
-      height: {
-        header: '56px',
-      },
-    },
-  },
-  plugins: [],
-}
-```
-
----
-
-## 9. GLOBAL CSS
-
-```css
-/* src/index.css */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-*, *::before, *::after { box-sizing: border-box; }
-
-html, body, #root {
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-}
-
-body {
-  font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif;
-  background-color: #1a1d21;
-  color: #d1d2d3;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* Scrollbar */
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb {
-  background: #383a40;
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover { background: #4a4b50; }
-
-/* Message hover toolbar — hide by default, show on group hover */
-.message-group .message-toolbar {
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 150ms ease;
-}
-.message-group:hover .message-toolbar {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-/* Typing indicator dots */
-@keyframes typingBounce {
-  0%, 60%, 100% { transform: translateY(0); }
-  30% { transform: translateY(-4px); }
-}
-.typing-dot:nth-child(1) { animation: typingBounce 1s ease infinite; }
-.typing-dot:nth-child(2) { animation: typingBounce 1s ease 0.15s infinite; }
-.typing-dot:nth-child(3) { animation: typingBounce 1s ease 0.30s infinite; }
-
-/* Emoji picker positioning fix */
-em-emoji-picker {
-  --background-rgb: 34, 37, 41;
-  --border-color: #383a40;
-  --category-icon-active-color: #4a9eed;
-  height: 350px;
-}
-```
+- Hover transitions: `transition-colors duration-150`
+- Accessible focus: `:focus-visible` `2px solid var(--accent)` outline
+- Reduced motion: `@media (prefers-reduced-motion: reduce)` disables animations/transitions
+- All interactive controls must have accessible `aria-label` or visible text and meet WCAG AA contrast in both light and dark modes.
 
 ---
 
