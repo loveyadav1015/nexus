@@ -16,24 +16,25 @@ const Modal = ({ isOpen, onClose, title, children }) => {
 
   return (
     <div
-      className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in duration-150"
+      className="fixed inset-0 bg-black/55 backdrop-blur-sm z-50 flex items-center justify-center p-4"
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby={title ? 'modal-title' : undefined}
-        className="bg-surface border border-border-strong rounded-xl w-full max-w-md shadow-xl overflow-hidden"
+        className="bg-surface border border-border-strong rounded-xl w-full max-w-md shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {title && (
           <div className="px-5 py-4 border-b border-border-subtle flex items-center justify-between">
-            <h2 id="modal-title" className="text-sm font-semibold text-ink-primary tracking-tight">
+            <h2 id="modal-title" className="text-base font-semibold text-ink-primary tracking-tight">
               {title}
             </h2>
             <button
+              type="button"
               onClick={onClose}
-              className="text-ink-faint hover:text-ink-primary p-1 rounded-md hover:bg-surface-hover transition-colors"
+              className="text-ink-muted hover:text-ink-primary p-1.5 rounded-md hover:bg-surface-hover transition-colors"
               aria-label="Close dialog"
             >
               <X size={16} />

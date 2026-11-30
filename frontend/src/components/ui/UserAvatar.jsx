@@ -55,7 +55,7 @@ const UserAvatar = ({ user, size = 'md', showStatus = false }) => {
         <span
           title={`Status: ${statusInfo.label}`}
           aria-label={statusInfo.label}
-          className={`absolute -bottom-0.5 -right-0.5 ${statusDotSize[size]} rounded-full border-2 border-surface ${statusInfo.color}`}
+          className={`absolute -bottom-0.5 -right-0.5 ${statusDotSize[size]} rounded-full border-2 border-canvas ${statusInfo.color}`}
         />
       )}
     </div>
