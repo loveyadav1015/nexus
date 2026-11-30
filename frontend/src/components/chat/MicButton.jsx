@@ -34,14 +34,14 @@ const MicButton = ({
       {showError && error && (
         <div
           role="alert"
-          className="absolute bottom-full right-0 mb-2 z-30 flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#1f2023] border border-red-500/40 text-xs text-red-300 shadow-lg whitespace-nowrap animate-in fade-in slide-in-from-bottom-1"
+          className="absolute bottom-full right-0 mb-2 z-30 flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-surface border border-danger/40 text-xs text-danger shadow-lg whitespace-nowrap"
         >
-          <AlertCircle size={14} className="text-red-400 shrink-0" />
+          <AlertCircle size={14} className="text-danger shrink-0" />
           <span>{error}</span>
           <button
             type="button"
             onClick={() => setDismissedError(error)}
-            className="ml-1 text-gray-400 hover:text-gray-200 text-xs font-bold leading-none"
+            className="ml-1 text-ink-muted hover:text-ink-primary text-xs font-bold leading-none"
             aria-label="Dismiss error"
           >
             ×
@@ -56,10 +56,10 @@ const MicButton = ({
         aria-label={listening ? 'Stop dictation' : 'Start voice dictation'}
         aria-pressed={listening}
         title={listening ? 'Stop dictation' : 'Voice dictation'}
-        className={`p-1.5 rounded transition-all flex items-center justify-center relative ${
+        className={`p-1.5 rounded-md transition-all flex items-center justify-center relative ${
           listening
-            ? 'bg-red-500/20 text-red-400 ring-2 ring-red-500/60 animate-pulse'
-            : 'text-gray-400 hover:text-gray-200 hover:bg-[#383a40]'
+            ? 'bg-danger/15 text-danger ring-2 ring-danger/50 animate-pulse'
+            : 'text-ink-muted hover:text-ink-primary hover:bg-surface-hover'
         } disabled:opacity-40 disabled:cursor-not-allowed`}
       >
         {listening ? <MicOff size={16} /> : <Mic size={16} />}

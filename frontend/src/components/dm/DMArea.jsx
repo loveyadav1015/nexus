@@ -102,19 +102,23 @@ const DMArea = ({ onToggleSidebar }) => {
           )}
           <UserAvatar user={{ ...otherUser, status: otherUserStatus }} size="md" showStatus />
           <div className="flex-1 min-w-0">
-            <h2 className="text-sm font-semibold text-ink-primary tracking-tight truncate leading-tight">
+            <h2 className="text-[15px] font-semibold text-ink-primary tracking-tight truncate leading-tight">
               {otherUser?.display_name || otherUser?.username}
             </h2>
-            <div className="flex items-center gap-1.5 leading-tight">
+            <div className="flex items-center gap-1.5 leading-tight mt-0.5">
               <span className={`w-1.5 h-1.5 rounded-full ${config.dot}`} />
-              <span className="text-[11px] text-ink-muted capitalize">{config.text}</span>
+              <span className="text-[11px] text-ink-muted">{config.text}</span>
             </div>
           </div>
 
           <button
             type="button"
             onClick={() => setShowDetails(!showDetails)}
-            className="p-1.5 rounded-md text-ink-muted hover:text-ink-primary hover:bg-surface-hover transition-colors"
+            className={`p-1.5 rounded-md transition-colors ${
+              showDetails
+                ? 'bg-accent-faint text-accent'
+                : 'text-ink-muted hover:text-ink-primary hover:bg-surface-hover'
+            }`}
             aria-label="Toggle user details"
             title="User details"
           >
@@ -155,18 +159,18 @@ const DMArea = ({ onToggleSidebar }) => {
                 : { ...otherUser, id: msg.sender_id, username: msg.username, avatar_url: msg.avatar_url };
 
               return (
-                <div key={item.key} className="flex gap-3 px-3 py-1.5 rounded-lg hover:bg-surface-hover/70 transition-colors">
+                <div key={item.key} className="flex gap-3 px-3 py-2 rounded-md hover:bg-surface-hover/70 transition-colors">
                   <UserAvatar user={senderUser} size="md" />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-baseline gap-2">
-                      <span className="font-semibold text-xs text-ink-primary">
+                      <span className="font-semibold text-sm text-ink-primary">
                         {senderUser?.display_name || senderUser?.username}
                       </span>
-                      <span className="text-[10px] font-mono text-ink-faint select-none">
+                      <span className="text-[11px] font-mono tabular-nums text-ink-faint select-none">
                         {format(new Date(msg.created_at), 'HH:mm')}
                       </span>
                     </div>
-                    <p className="text-xs text-ink-primary whitespace-pre-wrap break-words leading-relaxed mt-0.5">
+                    <p className="text-sm text-ink-primary whitespace-pre-wrap break-words leading-relaxed mt-0.5">
                       {msg.content}
                     </p>
                   </div>
@@ -179,7 +183,7 @@ const DMArea = ({ onToggleSidebar }) => {
 
         {/* Input */}
         <div className="px-4 pb-4 pt-1">
-          <div className="border border-border-strong rounded-xl bg-surface focus-within:border-accent focus-within:ring-1 focus-within:ring-accent transition-all shadow-xs overflow-hidden flex items-center pr-2">
+          <div className="border border-border-strong rounded-lg bg-input focus-within:border-accent focus-within:ring-1 focus-within:ring-accent transition-colors overflow-hidden flex items-center pr-2">
             <textarea
               value={content}
               onChange={(e) => setContent(e.target.value)}
@@ -192,7 +196,7 @@ const DMArea = ({ onToggleSidebar }) => {
               type="button"
               onClick={handleSend}
               disabled={!content.trim()}
-              className="bg-accent hover:bg-accent-hover text-white rounded-md p-1.5 disabled:opacity-40 disabled:cursor-not-allowed transition-colors shadow-xs"
+              className="bg-accent hover:bg-accent-hover text-white rounded-md p-1.5 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               aria-label="Send direct message"
             >
               <Send size={14} />

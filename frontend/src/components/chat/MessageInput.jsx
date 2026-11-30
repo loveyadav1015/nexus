@@ -93,7 +93,7 @@ const MessageInput = ({ channelId, channelName, parentId = null, placeholder: cu
 
   return (
     <div className="px-4 pb-4 pt-1 relative">
-      <div className="border border-border-strong rounded-xl bg-surface focus-within:border-accent focus-within:ring-1 focus-within:ring-accent transition-all shadow-xs overflow-hidden">
+      <div className="border border-border-strong rounded-lg bg-input focus-within:border-accent focus-within:ring-1 focus-within:ring-accent transition-colors overflow-hidden">
         <textarea
           value={content}
           onChange={handleChange}
@@ -103,17 +103,17 @@ const MessageInput = ({ channelId, channelName, parentId = null, placeholder: cu
           className="w-full bg-transparent px-4 pt-3 pb-2 text-sm text-ink-primary placeholder:text-ink-faint resize-none outline-none min-h-[44px] max-h-[180px]"
           style={{ overflow: content.split('\n').length > 5 ? 'auto' : 'hidden' }}
         />
-        <div className="border-t border-border-subtle px-2.5 py-1.5 flex items-center justify-between bg-surface/50">
+        <div className="border-t border-border-subtle px-2.5 py-1.5 flex items-center justify-between bg-surface/60">
           <button
             type="button"
             onClick={() => setShowEmojiPicker(!showEmojiPicker)}
-            className="text-ink-muted hover:text-ink-primary p-1 rounded-md hover:bg-surface-hover transition-colors"
+            className="text-ink-muted hover:text-ink-primary p-1.5 rounded-md hover:bg-surface-hover transition-colors"
             aria-label="Add emoji"
             title="Add emoji"
           >
             <Smile size={16} />
           </button>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1.5">
             <MicButton
               supported={supported}
               listening={listening}
@@ -124,7 +124,7 @@ const MessageInput = ({ channelId, channelName, parentId = null, placeholder: cu
               type="button"
               onClick={handleSend}
               disabled={!content.trim()}
-              className="bg-accent hover:bg-accent-hover text-white rounded-md p-1.5 disabled:opacity-40 disabled:cursor-not-allowed transition-colors shadow-xs"
+              className="bg-accent hover:bg-accent-hover text-white rounded-md p-1.5 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               aria-label="Send message"
               title="Send message (Enter)"
             >
@@ -135,7 +135,7 @@ const MessageInput = ({ channelId, channelName, parentId = null, placeholder: cu
       </div>
 
       {showEmojiPicker && (
-        <div className="absolute bottom-full left-4 mb-2 z-20 shadow-xl border border-border-strong rounded-lg overflow-hidden">
+        <div className="absolute bottom-full left-4 mb-2 z-20 shadow-2xl border border-border-strong rounded-lg overflow-hidden">
           <EmojiPicker
             onEmojiClick={handleEmojiSelect}
             theme={isDarkMode ? 'dark' : 'light'}

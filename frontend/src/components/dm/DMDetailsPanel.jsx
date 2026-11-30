@@ -16,15 +16,15 @@ const DMDetailsPanel = ({ user, onClose }) => {
   return (
     <aside
       aria-label="Teammate profile details"
-      className="w-dm-details border-l border-border-subtle bg-surface flex flex-col h-full flex-shrink-0 animate-in slide-in-from-right-4 duration-150"
+      className="fixed inset-y-0 right-0 z-30 w-full sm:w-dm-details lg:relative lg:z-auto border-l border-border-subtle bg-surface flex flex-col h-full flex-shrink-0"
     >
       <div className="h-header border-b border-border-subtle px-4 flex items-center justify-between flex-shrink-0">
-        <span className="font-semibold text-ink-primary text-xs tracking-tight">Profile Details</span>
+        <span className="font-semibold text-ink-primary text-sm tracking-tight">Profile details</span>
         {onClose && (
           <button
             type="button"
             onClick={onClose}
-            className="text-ink-faint hover:text-ink-primary p-1 rounded-md hover:bg-surface-hover transition-colors"
+            className="text-ink-muted hover:text-ink-primary p-1.5 rounded-md hover:bg-surface-hover transition-colors"
             aria-label="Close details panel"
           >
             <X size={15} />
@@ -32,9 +32,9 @@ const DMDetailsPanel = ({ user, onClose }) => {
         )}
       </div>
 
-      <div className="p-5 flex flex-col items-center gap-2 border-b border-border-subtle bg-canvas/40 text-center">
+      <div className="p-5 flex flex-col items-center gap-2 border-b border-border-subtle bg-canvas/50 text-center">
         <UserAvatar user={user} size="lg" showStatus />
-        <h3 className="text-sm font-semibold text-ink-primary tracking-tight mt-1">
+        <h3 className="text-base font-semibold text-ink-primary tracking-tight mt-1">
           {user.display_name || user.username}
         </h3>
         <div className="flex items-center gap-1.5">
@@ -45,7 +45,7 @@ const DMDetailsPanel = ({ user, onClose }) => {
 
       <div className="p-4 space-y-4 overflow-y-auto flex-1">
         <div>
-          <span className="text-[10px] font-mono text-ink-faint uppercase tracking-wider block mb-1">
+          <span className="text-xs font-medium text-ink-muted block mb-1">
             Username
           </span>
           <div className="flex items-center gap-1.5 text-xs text-ink-primary font-mono">
@@ -56,7 +56,7 @@ const DMDetailsPanel = ({ user, onClose }) => {
 
         {user.bio && (
           <div>
-            <span className="text-[10px] font-mono text-ink-faint uppercase tracking-wider block mb-1">
+            <span className="text-xs font-medium text-ink-muted block mb-1">
               About
             </span>
             <div className="flex items-start gap-1.5 text-xs text-ink-secondary leading-relaxed">
@@ -68,8 +68,8 @@ const DMDetailsPanel = ({ user, onClose }) => {
 
         {user.created_at && (
           <div>
-            <span className="text-[10px] font-mono text-ink-faint uppercase tracking-wider block mb-1">
-              Joined Team
+            <span className="text-xs font-medium text-ink-muted block mb-1">
+              Joined
             </span>
             <div className="flex items-center gap-1.5 text-xs text-ink-secondary">
               <Calendar size={13} className="text-ink-faint" />

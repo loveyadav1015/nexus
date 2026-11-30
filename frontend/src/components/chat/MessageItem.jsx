@@ -79,24 +79,24 @@ const MessageItem = ({ message, channelId, isThread = false }) => {
   }
 
   return (
-    <div className="message-group flex gap-3 px-3 py-1.5 rounded-lg hover:bg-surface-hover/70 relative group transition-colors">
+    <div className="message-group flex gap-3 px-3 py-2 rounded-md hover:bg-surface-hover/70 relative group transition-colors">
       <UserAvatar user={user} size="md" />
 
       <div className="flex-1 min-w-0">
         <div className="flex items-baseline gap-2">
-          <span className="font-semibold text-xs text-ink-primary hover:underline cursor-pointer">
+          <span className="font-semibold text-sm text-ink-primary hover:underline cursor-pointer">
             {message.display_name || message.username}
           </span>
           <span
             title={fullDate}
-            className="text-[10px] font-mono text-ink-faint select-none"
+            className="text-[11px] font-mono tabular-nums text-ink-faint select-none"
           >
             {timestamp}
           </span>
           {message.is_edited && (
             <span
               title="Edited"
-              className="text-[10px] font-mono text-ink-muted select-none"
+              className="text-[11px] font-mono text-ink-muted select-none"
             >
               (edited)
             </span>
@@ -104,7 +104,7 @@ const MessageItem = ({ message, channelId, isThread = false }) => {
         </div>
 
         {isEditing ? (
-          <div className="mt-1 space-y-2">
+          <div className="mt-1.5 space-y-2">
             <input
               type="text"
               value={editContent}
@@ -114,27 +114,27 @@ const MessageItem = ({ message, channelId, isThread = false }) => {
                 if (e.key === 'Escape') setIsEditing(false);
               }}
               autoFocus
-              className="w-full bg-input border border-border-strong rounded-md px-3 py-1.5 text-xs text-ink-primary focus:outline-none focus:border-accent"
+              className="w-full bg-input border border-border-strong rounded-md px-3 py-1.5 text-sm text-ink-primary focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent"
             />
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={handleEdit}
-                className="flex items-center gap-1 bg-accent text-white px-2.5 py-1 rounded text-xs font-medium"
+                className="flex items-center gap-1 bg-accent hover:bg-accent-hover text-white px-2.5 py-1 rounded-md text-xs font-medium transition-colors"
               >
                 <Check size={12} /> Save
               </button>
               <button
                 type="button"
                 onClick={() => setIsEditing(false)}
-                className="flex items-center gap-1 border border-border-strong text-ink-secondary px-2.5 py-1 rounded text-xs"
+                className="flex items-center gap-1 border border-border-strong text-ink-secondary hover:bg-surface-hover px-2.5 py-1 rounded-md text-xs transition-colors"
               >
                 <X size={12} /> Cancel
               </button>
             </div>
           </div>
         ) : (
-          <p className="text-xs text-ink-primary whitespace-pre-wrap break-words leading-relaxed mt-0.5">
+          <p className="text-sm text-ink-primary whitespace-pre-wrap break-words leading-relaxed mt-0.5">
             {message.content}
           </p>
         )}

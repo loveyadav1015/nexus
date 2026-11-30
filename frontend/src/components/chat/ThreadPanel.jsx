@@ -41,21 +41,21 @@ const ThreadPanel = () => {
   return (
     <aside
       aria-label="Discussion thread"
-      className="w-panel border-l border-border-subtle bg-surface flex flex-col h-full flex-shrink-0 animate-in slide-in-from-right-4 duration-150"
+      className="fixed inset-y-0 right-0 z-30 w-full sm:w-panel lg:relative lg:z-auto border-l border-border-subtle bg-surface flex flex-col h-full flex-shrink-0"
     >
       {/* Thread Header */}
       <div className="h-header border-b border-border-subtle px-4 flex items-center justify-between flex-shrink-0">
         <div className="flex items-center gap-2">
           <MessageSquare size={15} className="text-accent" />
-          <span className="font-semibold text-ink-primary text-xs tracking-tight">Thread</span>
-          <span className="text-[11px] font-mono text-ink-muted">
+          <span className="font-semibold text-ink-primary text-sm tracking-tight">Thread</span>
+          <span className="text-[11px] font-mono tabular-nums text-ink-muted">
             ({replies.length} {replies.length === 1 ? 'reply' : 'replies'})
           </span>
         </div>
         <button
           type="button"
           onClick={clearActiveThread}
-          className="text-ink-faint hover:text-ink-primary p-1 rounded-md hover:bg-surface-hover transition-colors"
+          className="text-ink-muted hover:text-ink-primary p-1.5 rounded-md hover:bg-surface-hover transition-colors"
           aria-label="Close thread panel"
         >
           <X size={15} />
@@ -63,19 +63,19 @@ const ThreadPanel = () => {
       </div>
 
       {/* Parent Anchor Message */}
-      <div className="p-4 border-b border-border-subtle bg-canvas/40 flex-shrink-0">
+      <div className="p-4 border-b border-border-subtle bg-canvas/50 flex-shrink-0">
         <div className="flex gap-3">
           <UserAvatar user={parentUser} size="md" />
           <div className="flex-1 min-w-0">
             <div className="flex items-baseline gap-2">
-              <span className="font-semibold text-xs text-ink-primary">
+              <span className="font-semibold text-sm text-ink-primary">
                 {activeThread.display_name || activeThread.username}
               </span>
-              <span className="text-[10px] font-mono text-ink-faint">
+              <span className="text-[11px] font-mono tabular-nums text-ink-faint">
                 {format(new Date(activeThread.created_at), 'HH:mm')}
               </span>
             </div>
-            <p className="text-xs text-ink-primary mt-1 leading-relaxed whitespace-pre-wrap break-words">
+            <p className="text-sm text-ink-primary mt-1 leading-relaxed whitespace-pre-wrap break-words">
               {activeThread.content}
             </p>
           </div>

@@ -22,14 +22,14 @@ const ChatHeader = ({ channel, onToggleSidebar }) => {
       )}
 
       <div className="flex items-center gap-2 flex-1 min-w-0">
-        <Hash size={15} className="text-ink-faint flex-shrink-0" />
-        <span className="font-semibold text-ink-primary text-sm tracking-tight truncate">
+        <Hash size={15} className="text-accent flex-shrink-0" />
+        <span className="font-semibold text-ink-primary text-[15px] tracking-tight truncate">
           {channel.name}
         </span>
         {channel.description && (
           <>
             <div className="hidden sm:block w-px h-3.5 bg-border-strong mx-1.5 flex-shrink-0" />
-            <span className="hidden sm:inline text-xs text-ink-muted truncate max-w-sm">
+            <span className="hidden sm:inline text-xs text-ink-muted truncate max-w-md">
               {channel.description}
             </span>
           </>

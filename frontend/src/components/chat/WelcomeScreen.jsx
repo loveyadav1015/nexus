@@ -3,23 +3,23 @@ import { Radio, Menu } from 'lucide-react';
 const WelcomeScreen = ({ onToggleSidebar }) => {
   return (
     <div className="flex-1 flex flex-col items-center justify-center bg-canvas p-6 text-center select-none">
-      <div className="h-12 w-12 rounded-xl bg-surface border border-border-strong text-accent flex items-center justify-center mb-4 shadow-xs">
-        <Radio size={24} />
+      <div className="h-12 w-12 rounded-xl bg-accent-faint border border-accent-border text-accent flex items-center justify-center mb-4">
+        <Radio size={22} />
       </div>
-      <h2 className="text-base font-semibold text-ink-primary tracking-tight mb-1">
-        Welcome to your team workspace
+      <h2 className="text-lg font-semibold text-ink-primary tracking-tight mb-1.5">
+        Welcome to Nexus
       </h2>
-      <p className="text-xs text-ink-muted max-w-sm leading-relaxed mb-3">
-        Select a channel from the sidebar or start a 1-on-1 direct message with a teammate.
+      <p className="text-sm text-ink-muted max-w-sm leading-relaxed mb-4">
+        Select a channel from the sidebar or start a direct message with a teammate.
       </p>
       {onToggleSidebar && (
         <button
           type="button"
           onClick={onToggleSidebar}
-          className="md:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border-strong bg-surface text-ink-primary hover:border-accent text-xs font-medium transition-colors"
+          className="md:hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-border-strong bg-surface text-ink-primary hover:border-accent text-xs font-medium transition-colors"
         >
-          <Menu size={13} />
-          Open channels & DMs
+          <Menu size={14} />
+          Open channels &amp; DMs
         </button>
       )}
     </div>
