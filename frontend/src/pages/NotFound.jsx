@@ -5,7 +5,7 @@ const NotFound = () => {
   return (
     <div className="min-h-screen bg-canvas flex items-center justify-center p-6 select-none">
       <div className="text-center max-w-sm">
-        <div className="h-12 w-12 rounded-xl bg-surface border border-border-strong text-accent flex items-center justify-center mx-auto mb-5 shadow-xs">
+        <div className="h-12 w-12 rounded-xl bg-accent-faint border border-accent-border text-accent flex items-center justify-center mx-auto mb-5">
           <Radio size={22} />
         </div>
         <span className="font-mono text-3xl font-bold tracking-tight text-ink-primary block mb-1">
@@ -19,7 +19,7 @@ const NotFound = () => {
         </p>
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-surface border border-border-strong text-ink-primary hover:border-accent hover:text-accent text-xs font-medium transition-colors"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-surface border border-border-strong text-ink-primary hover:border-accent hover:text-accent text-xs font-medium transition-colors"
         >
           <ArrowLeft size={13} />
           Return to workspace
