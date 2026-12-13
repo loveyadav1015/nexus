@@ -5,7 +5,9 @@ A real-time team messaging application — channels, direct messages, threaded r
 > A self-hosted, lightweight real-time team messaging platform built as a full-stack, spec-driven project across three phases: Database → Backend → Frontend.
 
 
+
 ## Features
+
 
 -  JWT-based authentication (register/login) with bcryptjs password hashing
 -  Real-time messaging — instant delivery via WebSockets (Socket.io)
