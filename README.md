@@ -85,31 +85,7 @@ A real-time team messaging application — channels, direct messages, threaded r
 - **Auto-updated timestamps**: a Postgres trigger (`update_updated_at_column`) bumps `messages.updated_at` on every `UPDATE`, which pairs with the `is_edited` flag.
 - **Referential integrity**: `ON DELETE CASCADE` on dependent tables (messages, reactions, channel_members) prevents orphaned rows.
 
----
 
-## API Reference
-
-All authenticated routes require an `Authorization: Bearer <token>` header.
-
-| Method | Route | Purpose | Auth |
-|---|---|---|---|
-| POST | `/api/auth/register` | Create a new account | No |
-| POST | `/api/auth/login` | Log in, receive a token | No |
-| POST | `/api/auth/logout` | Clear token (client-side) | Yes |
-| GET | `/api/auth/me` | Get current user info | Yes |
-| GET | `/api/users` | List users (for starting DMs) | Yes |
-| GET | `/api/channels` | List all channels | Yes |
-| POST | `/api/channels` | Create a channel | Yes |
-| GET | `/api/channels/:id/messages` | Get messages for a channel | Yes |
-| POST | `/api/channels/:id/read` | Mark channel as read | Yes |
-| GET | `/api/search?q=` | Search messages | Yes |
-| GET | `/api/dms` | List DM conversations | Yes |
-| GET | `/api/dms/:id/messages` | Get messages in a DM conversation | Yes |
-| POST | `/api/voice/command` | Send voice assistant transcript & context | Yes |
-| POST | `/api/voice/confirm` | Confirm or cancel pending write action | Yes |
-| POST | `/api/voice/transcribe` | Fallback cloud STT audio transcription | Yes |
-
----
 
 ## Socket.io Events
 
