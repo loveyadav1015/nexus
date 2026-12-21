@@ -2,6 +2,7 @@ const Anthropic = require('@anthropic-ai/sdk');
 const pool = require('../config/db');
 const { ANTHROPIC_API_KEY, VOICE_MODEL } = require('../config/env');
 const { toolSchemas, executeTool, pendingConfirmations, logToolCall } = require('./voiceTools');
+const { emitToRoom } = require('./gatewayPublisher');
 
 let anthropicClient = null;
 if (ANTHROPIC_API_KEY) {
@@ -213,9 +214,7 @@ const executeConfirmedAction = async ({ confirmationId, approve, user, io }) => 
 
     const fullMessage = messages[0];
 
-    if (io) {
-      io.to('channel:' + pending.channelId).emit('new_message', fullMessage);
-    }
+    emitToRoom(io, 'channel:' + pending.channelId, 'new_message', fullMessage);
 
     await logToolCall(user.id, 'send_message', pending, 'executed');
 
@@ -244,17 +243,15 @@ const executeConfirmedAction = async ({ confirmationId, approve, user, io }) => 
 
     const fullMessage = fullMessageRows[0];
 
-    if (io) {
-      io.to('user:' + pending.receiverId).emit('new_dm', {
+    emitToRoom(io, 'user:' + pending.receiverId, 'new_dm', {
+      conversationId: pending.conversationId,
+      message: fullMessage
+    });
+    if (pending.receiverId !== user.id) {
+      emitToRoom(io, 'user:' + user.id, 'new_dm', {
         conversationId: pending.conversationId,
         message: fullMessage
       });
-      if (pending.receiverId !== user.id) {
-        io.to('user:' + user.id).emit('new_dm', {
-          conversationId: pending.conversationId,
-          message: fullMessage
-        });
-      }
     }
 
     await logToolCall(user.id, 'send_message', pending, 'executed');

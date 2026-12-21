@@ -1,4 +1,5 @@
 const pool = require('../config/db');
+const { emitToRoom } = require('../services/gatewayPublisher');
 
 const createMessage = async (req, res, next) => {
   try {
@@ -33,7 +34,7 @@ const createMessage = async (req, res, next) => {
 
     const fullMessage = messages[0];
 
-    req.app.get('io').to('channel:' + channel_id).emit('new_message', fullMessage);
+    emitToRoom(req.app.get('io'), 'channel:' + channel_id, 'new_message', fullMessage);
 
     res.status(201).json({ message: fullMessage });
   } catch (error) {
@@ -59,7 +60,7 @@ const deleteMessage = async (req, res, next) => {
 
     await pool.query('UPDATE messages SET is_deleted = TRUE WHERE id = $1', [messageId]);
 
-    req.app.get('io').to('channel:' + message.channel_id).emit('message_deleted', { messageId, channelId: message.channel_id });
+    emitToRoom(req.app.get('io'), 'channel:' + message.channel_id, 'message_deleted', { messageId, channelId: message.channel_id });
 
     res.status(200).json({ success: true });
   } catch (error) {
@@ -93,7 +94,7 @@ const editMessage = async (req, res, next) => {
       [content, messageId]
     );
 
-    req.app.get('io').to('channel:' + message.channel_id).emit('message_edited', updatedRows[0]);
+    emitToRoom(req.app.get('io'), 'channel:' + message.channel_id, 'message_edited', updatedRows[0]);
 
     res.status(200).json({ message: updatedRows[0] });
   } catch (error) {
