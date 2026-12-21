@@ -1,4 +1,5 @@
 const pool = require('../config/db');
+const { emitToRoom } = require('../services/gatewayPublisher');
 
 const getOrCreateConversation = async (req, res, next) => {
   try {
@@ -70,13 +71,13 @@ const sendDMMessage = async (req, res, next) => {
 
     const fullMessage = fullMessageRows[0];
 
-    req.app.get('io').to('user:' + receiver_id).emit('new_dm', {
+    emitToRoom(req.app.get('io'), 'user:' + receiver_id, 'new_dm', {
       conversationId: conversation_id,
       message: fullMessage
     });
 
     if (receiver_id !== req.user.id) {
-      req.app.get('io').to('user:' + req.user.id).emit('new_dm', {
+      emitToRoom(req.app.get('io'), 'user:' + req.user.id, 'new_dm', {
         conversationId: conversation_id,
         message: fullMessage
       });

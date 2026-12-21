@@ -1,4 +1,5 @@
 const pool = require('../config/db');
+const { emitToRoom } = require('../services/gatewayPublisher');
 
 const addReaction = async (req, res, next) => {
   try {
@@ -22,7 +23,7 @@ const addReaction = async (req, res, next) => {
     );
 
     if (rows.length > 0) {
-      req.app.get('io').to('channel:' + channelId).emit('reaction_added', {
+      emitToRoom(req.app.get('io'), 'channel:' + channelId, 'reaction_added', {
         messageId: message_id,
         userId: req.user.id,
         emoji,
@@ -54,7 +55,7 @@ const removeReaction = async (req, res, next) => {
     
     if (messages.length > 0) {
       const channelId = messages[0].channel_id;
-      req.app.get('io').to('channel:' + channelId).emit('reaction_removed', {
+      emitToRoom(req.app.get('io'), 'channel:' + channelId, 'reaction_removed', {
         messageId: message_id,
         userId: req.user.id,
         emoji,

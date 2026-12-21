@@ -92,3 +92,6 @@ jobs:
 
       - name: Build Frontend Docker image
         run: docker build -t nexus-frontend:ci ./frontend
+
+      - name: Build & Test Rust Gateway Docker image
+        run: docker build -t nexus-gateway:ci ./services/nexus-gateway

@@ -1,4 +1,5 @@
 const pool = require('../config/db');
+const { emitGlobal } = require('../services/gatewayPublisher');
 
 const getAllUsers = async (req, res, next) => {
   try {
@@ -75,7 +76,7 @@ const updateStatus = async (req, res, next) => {
       [status, userId]
     );
 
-    req.app.get('io').emit('user_status_change', {
+    emitGlobal(req.app.get('io'), 'user_status_change', {
       userId: req.user.id,
       status
     });
